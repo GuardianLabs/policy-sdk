@@ -5,9 +5,9 @@ import { AND1 } from "./remappings/AND1.sol";
 import { GTEWithOneVarOneConst } from "./remappings/GTEWithOneVarOneConst.sol";
 import { Now1 } from "./remappings/Now1.sol";
 import { BasicPolicyWrapper } from "../client/BasicPolicyWrapper.sol";
-import { AND } from "../../core-primitives/logical/AndBool.sol";
-import { GteUint } from "../../core-primitives/comparison/GteUint.sol";
-import { BasicTimeSource } from "../../core-primitives/time/BasicTimeSource.sol";
+import { AND } from "../../core-artifacts/logical/AndBool.sol";
+import { GteUint } from "../../core-artifacts/comparison/GteUint.sol";
+import { BasicTimeSource } from "../../core-artifacts/time/BasicTimeSource.sol";
 
 /* POLICY RULES: (now >= uint256-const) && bool-variable;
 
