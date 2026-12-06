@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import { NodeId } from '@guardian-network/shared';
+import { NodeId, NodeInitDataStruct } from '@guardian-network/shared';
 import { SignerWithAddress } from '@nomicfoundation/hardhat-ethers/signers';
 import { expect } from 'chai';
 import { ZeroAddress, ZeroHash } from 'ethers';
@@ -218,7 +218,7 @@ describe('Policy: Base-usage flow', () => {
           adminSigner,
         );
 
-        const initParams = await parser.process(); // policy onchain presentation as graph
+        const initParams: NodeInitDataStruct[] = await parser.process(); // policy onchain presentation as graph
 
         // console.log(or1NodeId);
         // console.log(initParams);

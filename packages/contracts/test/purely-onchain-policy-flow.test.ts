@@ -19,8 +19,7 @@ describe('Purely onchain policy flow (create + initialization + enforcement)', (
     // The policy attached to "retrieveUserScore" requires block.timestamp >= 1780093595 (May 29 2026)
     // Since the current date is May 30 2026, the policy should be enforced successfully.
 
-    // Call retrieveUserScore via tx
-    await creditScore.retrieveUserScore(user.address, 0);
+    // Calling retrieveUserScore as TX
     const tx = creditScore.retrieveUserScore(user.address, 0);
     await expect(tx).to.be.not.reverted;
 
