@@ -236,6 +236,20 @@ export const deployBusinessHoursInstance = async (
   return deployWithFactory(new BusinessHoursValidation__factory(deploySigner));
 };
 
+export const deployPolicyHandlerFactoryAndArtifacts = async (
+  deploySigner: SignerWithAddress,
+) => {
+  const PolicyHandlerFactory = new PolicyHandler__factory(deploySigner);
+  const adminUser = deploySigner.address;
+  const PolicyHandlerFactoryInstance =
+    await PolicyHandlerFactory.deploy(adminUser);
+  await PolicyHandlerFactoryInstance.waitForDeployment();
+
+  return {
+    PolicyHandlerFactoryInstance,
+  };
+};
+
 export const deployPolicyHandlerAndArtifacts = async (
   deploySigner: SignerWithAddress,
 ) => {

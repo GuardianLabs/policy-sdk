@@ -1,7 +1,12 @@
 //SPDX-License-Identifier: MIT
 pragma solidity ^0.8.36;
 
-import { AUTH_ADMIN_ERR } from "./Errors.sol";
+import {
+    AUTH_ADMIN_ERR,
+    OWNER_ALREADY_INITIALIZED_ERR,
+    OWNER_NOT_INITIALIZED_ERR,
+    ZERO_ADDRESS_ERR
+} from "./Errors.sol";
 
 contract OwnerBaseInitializable {
     bool private isOwnerInitialized;
@@ -13,25 +18,27 @@ contract OwnerBaseInitializable {
     }
 
     modifier onlyInitialized() {
-        require(isOwnerInitialized, "Not initialized");
+        require(isOwnerInitialized, OWNER_NOT_INITIALIZED_ERR);
         _;
     }
 
     modifier onlyNonInitialized() {
-        require(!isOwnerInitialized, "Already initialized");
+        require(!isOwnerInitialized, OWNER_ALREADY_INITIALIZED_ERR);
         _;
     }
 
     constructor() {}
 
     function initializeOwnable(address _adminUser) public onlyNonInitialized {
-        // todo: check not zero address
+        require(_adminUser != address(0), ZERO_ADDRESS_ERR);
+
         adminUser = _adminUser;
         isOwnerInitialized = true;
     }
 
     function setOwner(address newAdmin) public onlyOwner onlyInitialized {
-        // todo: check not zero address
+        require(newAdmin != address(0), ZERO_ADDRESS_ERR);
+
         adminUser = newAdmin;
     }
 

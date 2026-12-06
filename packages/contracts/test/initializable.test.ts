@@ -60,16 +60,26 @@ describe('PolicyHandler (Initializable) flow', () => {
       nodes: [],
       rootNode: ethers.ZeroHash,
     };
-    await expect(policy.set(emptyParams)).to.be.revertedWith('Not initialized');
+    // note: owner is not initialized
+    await expect(policy.set(emptyParams)).to.be.revertedWith('O-002');
+  });
+
+  it('step 1.a: should revert when initializing when admin is zero address', async () => {
+    await expect(policy.initialize(ethers.ZeroAddress)).to.be.revertedWith(
+      'O-003',
+    );
   });
 
   it('step 2: initialize policy contract with minimal one-node policy', async () => {
     await policy.initialize(admin.address);
 
-    await expect(policy.initialize(admin.address)).to.be.revertedWith(
-      'Already initialized',
-    );
+    await expect(policy.initialize(admin.address)).to.be.revertedWith('O-001');
     check(await policy.isAdmin(admin.address), true);
+
+    // note: revert when (new) admin is zero address
+    await expect(policy.setOwner(ethers.ZeroAddress)).to.be.revertedWith(
+      'O-003',
+    );
 
     // note: deploy simplest stateless artifact (EqualUint)
     const equalUint = await new EqualUint__factory(admin).deploy();
