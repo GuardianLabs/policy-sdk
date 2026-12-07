@@ -30,6 +30,7 @@ import {
   PolicyHandler__factory,
   TrustedTimezoneOffsetSource,
   TrustedTimezoneOffsetSource__factory,
+  WithdrawalLimit__factory,
   XOR__factory,
 } from '../../types';
 
@@ -54,6 +55,7 @@ type SupportedDeployments =
   | BusinessHoursValidation__factory
   | DestinationWhitelist__factory
   | DestinationBlacklist__factory
+  | WithdrawalLimit__factory
   | ApprovalFlow__factory
   | EIP712PayloadHasherArtifact__factory
   | ContainerDAG__factory
@@ -103,6 +105,9 @@ export const deployArtifacts = async (
   const destinationBlacklist = await deployWithFactory(
     new DestinationBlacklist__factory(deploySigner),
   );
+  const withdrawalLimit = await deployWithFactory(
+    new WithdrawalLimit__factory(deploySigner),
+  );
   const approvalFlow = await deployWithFactory(
     new ApprovalFlow__factory(deploySigner),
   );
@@ -129,6 +134,7 @@ export const deployArtifacts = async (
     currentTimestamp,
     destinationWhitelist,
     destinationBlacklist,
+    withdrawalLimit,
     businessHours,
     approvalFlow,
     payloadHasher,
@@ -180,6 +186,17 @@ export const deployDestinationArtifacts = async (
   return {
     destinationWhitelist,
     destinationBlacklist,
+  };
+};
+
+export const deployWithdrawalArtifacts = async (
+  deploySigner: SignerWithAddress,
+) => {
+  const withdrawalLimit = await deployWithFactory(
+    new WithdrawalLimit__factory(deploySigner),
+  );
+  return {
+    withdrawalLimit,
   };
 };
 
