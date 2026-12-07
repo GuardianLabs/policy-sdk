@@ -7,6 +7,8 @@ import {
   BasicTimeSource__factory,
   BusinessHoursValidation,
   BusinessHoursValidation__factory,
+  BusinessHoursValidationSimple,
+  BusinessHoursValidationSimple__factory,
   ContainerDAG,
   ContainerDAG__factory,
   CreditScore,
@@ -54,6 +56,7 @@ type SupportedDeployments =
   | EqualUint__factory
   | BasicTimeSource__factory
   | BusinessHoursValidation__factory
+  | BusinessHoursValidationSimple__factory
   | DestinationWhitelisted__factory
   | DestinationNotBlacklisted__factory
   | WithdrawalLimit__factory
@@ -268,6 +271,14 @@ export const deployBusinessHoursInstance = async (
   deploySigner: SignerWithAddress,
 ): Promise<BusinessHoursValidation> => {
   return deployWithFactory(new BusinessHoursValidation__factory(deploySigner));
+};
+
+export const deployBusinessHoursSimple = async (
+  deploySigner: SignerWithAddress,
+): Promise<BusinessHoursValidationSimple> => {
+  return deployWithFactory(
+    new BusinessHoursValidationSimple__factory(deploySigner),
+  );
 };
 
 export const deployPolicyHandlerFactoryAndArtifacts = async (

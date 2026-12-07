@@ -1,5 +1,6 @@
 export {
   BusinessHoursValidation,
+  BusinessHoursValidationSimple,
   TrustedTimezoneOffsetSource,
 } from '../../../src/typechain';
 
