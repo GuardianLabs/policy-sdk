@@ -6,8 +6,8 @@ import {
   ApprovalFlow,
   BasicTimeSource,
   BusinessHoursValidation,
-  DestinationBlacklist,
-  DestinationWhitelist,
+  DestinationNotBlacklisted,
+  DestinationWhitelisted,
   EqualAddress,
   EqualBytes,
   EqualString,
@@ -59,8 +59,8 @@ describe('Artifacts: Description getter', () => {
   // Utils artifacts
   let currentTimestamp: BasicTimeSource;
   let businessHoursValidation: BusinessHoursValidation;
-  let destinationBlacklist: DestinationBlacklist;
-  let destinationWhitelist: DestinationWhitelist;
+  let destinationBlacklist: DestinationNotBlacklisted;
+  let destinationWhitelist: DestinationWhitelisted;
 
   // Stateful artifacts
   let approvalFlow: ApprovalFlow;

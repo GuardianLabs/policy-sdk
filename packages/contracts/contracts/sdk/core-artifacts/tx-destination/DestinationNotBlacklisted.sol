@@ -3,9 +3,9 @@ pragma solidity ^0.8.36;
 
 import { StatefulArtifactBase } from "../../erc-8006/StatefulArtifactBase.sol";
 import { ADDRESS, BOOL, BYTES } from "../../erc-8006/constants/Export.sol";
-import { DestinationBlacklistInternal } from "./DestinationBlacklistInternal.sol";
+import { DestinationNotBlacklistedInternal } from "./DestinationNotBlacklistedInternal.sol";
 
-contract DestinationBlacklist is StatefulArtifactBase, DestinationBlacklistInternal {
+contract DestinationNotBlacklisted is StatefulArtifactBase, DestinationNotBlacklistedInternal {
     function getInitDescriptor()
         external
         pure
@@ -47,11 +47,11 @@ contract DestinationBlacklist is StatefulArtifactBase, DestinationBlacklistInter
         // note: trigger base configuration & validations
         super._init(data);
 
-        bytes memory serializedWhitelist = abi.decode(data, (bytes));
+        bytes memory serializedBlacklist = abi.decode(data, (bytes));
 
-        address[] memory _whitelist = abi.decode(serializedWhitelist, (address[]));
+        address[] memory _blacklist = abi.decode(serializedBlacklist, (address[]));
 
-        _initializeDestinationsMapping(_whitelist);
+        _initializeDestinationsMapping(_blacklist);
     }
 
     function _exec(bytes[] memory data) internal override returns (bytes memory encodedResult) {
@@ -60,7 +60,8 @@ contract DestinationBlacklist is StatefulArtifactBase, DestinationBlacklistInter
 
         address receiverAddress = abi.decode(data[0], (address));
 
-        bool isBlacklisted = checkDestination(receiverAddress);
-        encodedResult = abi.encode(isBlacklisted);
+        // note: returns true is receiverAddress is NOT blacklisted
+        bool isNotBlacklisted = checkDestination(receiverAddress);
+        encodedResult = abi.encode(isNotBlacklisted);
     }
 }

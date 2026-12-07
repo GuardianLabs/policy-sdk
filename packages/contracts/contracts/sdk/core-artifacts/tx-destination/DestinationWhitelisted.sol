@@ -3,9 +3,9 @@ pragma solidity ^0.8.36;
 
 import { StatefulArtifactBase } from "../../erc-8006/StatefulArtifactBase.sol";
 import { ADDRESS, BOOL, BYTES } from "../../erc-8006/constants/Export.sol";
-import { DestinationWhitelistInternal } from "./DestinationWhitelistInternal.sol";
+import { DestinationWhitelistedInternal } from "./DestinationWhitelistedInternal.sol";
 
-contract DestinationWhitelist is StatefulArtifactBase, DestinationWhitelistInternal {
+contract DestinationWhitelisted is StatefulArtifactBase, DestinationWhitelistedInternal {
     function getInitDescriptor()
         external
         pure

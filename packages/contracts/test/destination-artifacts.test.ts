@@ -4,8 +4,8 @@ import { ethers } from 'hardhat';
 import { MockedExecParams } from './mocked-init-exec-arguments';
 import { check } from './test-helpers';
 import {
-  DestinationBlacklist,
-  DestinationWhitelist,
+  DestinationNotBlacklisted,
+  DestinationWhitelisted,
   ExecParams,
   InitParams,
   SolidityAddressType,
@@ -19,21 +19,21 @@ import {
   solidityEncode,
 } from './utils';
 
-describe('Destination', () => {
+describe('Tx Destination', () => {
   let adminSigner: SignerWithAddress;
-  let destinationWhitelistArtifact: DestinationWhitelist;
-  let destinationBlacklistArtifact: DestinationBlacklist;
+  let destinationWhitelistedArtifact: DestinationWhitelisted;
+  let destinationNotBlacklistedArtifact: DestinationNotBlacklisted;
 
   before(async () => {
     [adminSigner] = await ethers.getSigners();
 
     ({
-      destinationBlacklist: destinationBlacklistArtifact,
-      destinationWhitelist: destinationWhitelistArtifact,
+      destinationBlacklist: destinationNotBlacklistedArtifact,
+      destinationWhitelist: destinationWhitelistedArtifact,
     } = await deployDestinationArtifacts(adminSigner));
   });
 
-  describe('Whtelist', () => {
+  describe('Whtelisted destination', () => {
     let whitelistedDestinations: string[] = [];
     let prohibitedAddress: string;
 
@@ -53,10 +53,10 @@ describe('Destination', () => {
       const serializedList = SolidityBytesType.create(encodedList);
 
       const init = InitParams.create(
-        await destinationWhitelistArtifact.getInitDescriptor(),
+        await destinationWhitelistedArtifact.getInitDescriptor(),
         serializedList,
       );
-      const tx = await destinationWhitelistArtifact.init(init.params);
+      const tx = await destinationWhitelistedArtifact.init(init.params);
       await tx.wait();
     });
 
@@ -66,12 +66,12 @@ describe('Destination', () => {
           whitelistedDestinations[0],
         );
         const exec = ExecParams.create(
-          await destinationWhitelistArtifact.getExecDescriptor(),
+          await destinationWhitelistedArtifact.getExecDescriptor(),
           whitelistedDestination,
         );
 
         const encodedResult =
-          await destinationWhitelistArtifact.exec.staticCall(exec.params);
+          await destinationWhitelistedArtifact.exec.staticCall(exec.params);
         const isWhitelisted = solidityDecodeSingleParam('bool', encodedResult);
         check(isWhitelisted, true);
       });
@@ -80,12 +80,12 @@ describe('Destination', () => {
         const notWhitelistedDestination =
           SolidityAddressType.create(prohibitedAddress);
         const exec = ExecParams.create(
-          await destinationWhitelistArtifact.getExecDescriptor(),
+          await destinationWhitelistedArtifact.getExecDescriptor(),
           notWhitelistedDestination,
         );
 
         const encodedResult =
-          await destinationWhitelistArtifact.exec.staticCall(exec.params);
+          await destinationWhitelistedArtifact.exec.staticCall(exec.params);
         const isWhitelisted = solidityDecodeSingleParam('bool', encodedResult);
         check(isWhitelisted, false);
       });
@@ -99,13 +99,13 @@ describe('Destination', () => {
         });
 
         await expect(
-          destinationWhitelistArtifact.exec.staticCall(exec.params),
+          destinationWhitelistedArtifact.exec.staticCall(exec.params),
         ).to.be.revertedWith('PD-001');
       });
     });
   });
 
-  describe('Blacklist', () => {
+  describe('Blacklisted destination', () => {
     let blacklistedDestinations: string[] = [];
     let notBlacklistedAddress: string;
 
@@ -125,10 +125,10 @@ describe('Destination', () => {
       const serializedList = SolidityBytesType.create(encodedList);
 
       const init = InitParams.create(
-        await destinationBlacklistArtifact.getInitDescriptor(),
+        await destinationNotBlacklistedArtifact.getInitDescriptor(),
         serializedList,
       );
-      const tx = await destinationBlacklistArtifact.init(init.params);
+      const tx = await destinationNotBlacklistedArtifact.init(init.params);
       await tx.wait();
     });
 
@@ -138,14 +138,18 @@ describe('Destination', () => {
           blacklistedDestinations[0],
         );
         const exec = ExecParams.create(
-          await destinationBlacklistArtifact.getExecDescriptor(),
+          await destinationNotBlacklistedArtifact.getExecDescriptor(),
           blacklistedDestination,
         );
 
         const encodedResult =
-          await destinationBlacklistArtifact.exec.staticCall(exec.params);
-        const isBlacklisted = solidityDecodeSingleParam('bool', encodedResult);
-        check(isBlacklisted, true);
+          await destinationNotBlacklistedArtifact.exec.staticCall(exec.params);
+        // note: returns false which means address is in blacklist
+        const isNotBlacklisted = solidityDecodeSingleParam(
+          'bool',
+          encodedResult,
+        );
+        check(isNotBlacklisted, false);
       });
 
       it('when destination is not blacklisted', async () => {
@@ -153,14 +157,18 @@ describe('Destination', () => {
           notBlacklistedAddress,
         );
         const exec = ExecParams.create(
-          await destinationBlacklistArtifact.getExecDescriptor(),
+          await destinationNotBlacklistedArtifact.getExecDescriptor(),
           notBlacklistedDestination,
         );
 
         const encodedResult =
-          await destinationBlacklistArtifact.exec.staticCall(exec.params);
-        const isBlacklisted = solidityDecodeSingleParam('bool', encodedResult);
-        check(isBlacklisted, false);
+          await destinationNotBlacklistedArtifact.exec.staticCall(exec.params);
+        // note: returns true which means address in not in blacklist
+        const isNotBlacklisted = solidityDecodeSingleParam(
+          'bool',
+          encodedResult,
+        );
+        check(isNotBlacklisted, true);
       });
     });
 
@@ -172,7 +180,7 @@ describe('Destination', () => {
         });
 
         await expect(
-          destinationBlacklistArtifact.exec.staticCall(exec.params),
+          destinationNotBlacklistedArtifact.exec.staticCall(exec.params),
         ).to.be.revertedWith('PD-001');
       });
     });

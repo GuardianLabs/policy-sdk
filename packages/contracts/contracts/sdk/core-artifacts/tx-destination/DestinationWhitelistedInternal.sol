@@ -5,7 +5,7 @@ import { AddressDestination } from "./Types.sol";
 
 string constant RECEIVER_ADDRESS_IS_ZERO_ERR = "Address ZERO can not be whitelisted";
 
-contract DestinationWhitelistInternal {
+contract DestinationWhitelistedInternal {
     mapping(address receiver => AddressDestination destinationRule) internal destinations;
 
     function configureDestination(address receiverAddress) internal virtual {

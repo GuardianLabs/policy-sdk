@@ -11,8 +11,8 @@ import {
   ContainerDAG__factory,
   CreditScore,
   CreditScore__factory,
-  DestinationBlacklist__factory,
-  DestinationWhitelist__factory,
+  DestinationNotBlacklisted__factory,
+  DestinationWhitelisted__factory,
   EIP712PayloadHasherArtifact__factory,
   EqualAddress__factory,
   EqualBytes__factory,
@@ -54,8 +54,8 @@ type SupportedDeployments =
   | EqualUint__factory
   | BasicTimeSource__factory
   | BusinessHoursValidation__factory
-  | DestinationWhitelist__factory
-  | DestinationBlacklist__factory
+  | DestinationWhitelisted__factory
+  | DestinationNotBlacklisted__factory
   | WithdrawalLimit__factory
   | VelocityLimit__factory
   | ApprovalFlow__factory
@@ -102,10 +102,10 @@ export const deployArtifacts = async (
     new BusinessHoursValidation__factory(deploySigner),
   );
   const destinationWhitelist = await deployWithFactory(
-    new DestinationWhitelist__factory(deploySigner),
+    new DestinationWhitelisted__factory(deploySigner),
   );
   const destinationBlacklist = await deployWithFactory(
-    new DestinationBlacklist__factory(deploySigner),
+    new DestinationNotBlacklisted__factory(deploySigner),
   );
   const withdrawalLimit = await deployWithFactory(
     new WithdrawalLimit__factory(deploySigner),
@@ -184,10 +184,10 @@ export const deployDestinationArtifacts = async (
   deploySigner: SignerWithAddress,
 ) => {
   const destinationWhitelist = await deployWithFactory(
-    new DestinationWhitelist__factory(deploySigner),
+    new DestinationWhitelisted__factory(deploySigner),
   );
   const destinationBlacklist = await deployWithFactory(
-    new DestinationBlacklist__factory(deploySigner),
+    new DestinationNotBlacklisted__factory(deploySigner),
   );
   return {
     destinationWhitelist,
