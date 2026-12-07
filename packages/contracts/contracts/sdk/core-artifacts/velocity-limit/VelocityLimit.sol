@@ -49,10 +49,7 @@ contract VelocityLimit is StatefulArtifactBase, VelocityLimitInternal {
         // note: trigger base configuration & validations
         super._init(data);
 
-        (uint256 limit, uint256 durationInDays) = abi.decode(
-            data,
-            (uint256, uint256)
-        );
+        (uint256 limit, uint256 durationInDays) = abi.decode(data, (uint256, uint256));
 
         uint256 durationInSeconds = durationInDays * 1 days;
 
@@ -65,7 +62,7 @@ contract VelocityLimit is StatefulArtifactBase, VelocityLimitInternal {
 
         uint256 amount = abi.decode(data[0], (uint256));
 
-        bool isAllowed = _isVelocityAllowed(amount);
+        bool isAllowed = _isWithinVelocityLimit(amount);
         encodedResult = abi.encode(isAllowed);
     }
 }

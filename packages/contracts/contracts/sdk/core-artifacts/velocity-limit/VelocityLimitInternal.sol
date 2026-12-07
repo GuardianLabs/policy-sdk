@@ -13,32 +13,21 @@ contract VelocityLimitInternal {
     uint256 internal startIndex;
     uint256 internal totalInWindow;
 
-    function _setVelocityLimit(
-        uint256 limit,
-        uint256 _durationInSeconds
-    ) internal virtual {
+    function _setVelocityLimit(uint256 limit, uint256 _durationInSeconds) internal virtual {
         // limit > 0??
         // duration > min value and duration < max value ??
         velocityLimit = limit;
         durationInSeconds = _durationInSeconds;
     }
 
-    function _isVelocityAllowed(uint256 amount)
-        internal
-        virtual
-        returns (bool result)
-    {
+    function _isWithinVelocityLimit(uint256 amount) internal virtual returns (bool result) {
         uint256 currentTime = block.timestamp;
-        uint256 cutoff = currentTime >= durationInSeconds
-            ? currentTime - durationInSeconds
-            : 0;
+        uint256 cutoff = currentTime >= durationInSeconds ? currentTime - durationInSeconds : 0;
 
         _pruneExpiredRecords(cutoff);
 
         if (totalInWindow + amount <= velocityLimit) {
-            records.push(
-                VelocityRecord({timestamp: currentTime, amount: amount})
-            );
+            records.push(VelocityRecord({ timestamp: currentTime, amount: amount }));
             totalInWindow += amount;
             result = true;
         } else {
@@ -47,9 +36,7 @@ contract VelocityLimitInternal {
     }
 
     function _pruneExpiredRecords(uint256 cutoff) internal virtual {
-        while (
-            startIndex < records.length && records[startIndex].timestamp < cutoff
-        ) {
+        while (startIndex < records.length && records[startIndex].timestamp < cutoff) {
             totalInWindow -= records[startIndex].amount;
             startIndex++;
         }

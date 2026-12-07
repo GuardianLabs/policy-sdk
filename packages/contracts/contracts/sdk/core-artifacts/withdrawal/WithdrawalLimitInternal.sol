@@ -8,12 +8,7 @@ contract WithdrawalLimitInternal {
         withdrawalLimit = limit;
     }
 
-    function _isWithdrawalAllowed(uint256 amount)
-        internal
-        view
-        virtual
-        returns (bool result)
-    {
+    function _isWithdrawalAllowed(uint256 amount) internal view virtual returns (bool result) {
         result = amount <= withdrawalLimit;
     }
 }

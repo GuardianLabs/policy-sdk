@@ -11,7 +11,7 @@ import {
   solidityDecodeSingleParam,
 } from './utils';
 
-describe.only('VelocityLimit', () => {
+describe('VelocityLimit', () => {
   let adminSigner: SignerWithAddress;
   let velocityLimitArtifact: VelocityLimit;
   const velocityLimit = 1000;
