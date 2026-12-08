@@ -24,6 +24,7 @@ describe('PolicyHandler (Initializable) flow', () => {
 
   before(async () => {
     [deployer, admin] = await ethers.getSigners();
+    // console.log(deployer.address, admin.address);
 
     // note: step 1. deploy implementation policy at some address
     const PolicyFactory = new PolicyHandlerInitializable__factory(deployer);
