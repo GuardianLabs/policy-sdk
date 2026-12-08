@@ -1,18 +1,45 @@
+import { faker } from '@faker-js/faker';
 import { Contract } from 'ethers';
-import { ethers } from 'hardhat';
-import { deployPolicyFactory as deployPolicyFactoryModule } from '../../ignition';
+import { writeFile } from 'fs/promises';
+import hre, { ethers } from 'hardhat';
+import { join } from 'path';
+import { PolicyHandlerFactoryDeployer } from '../../ignition';
 import { PolicyHandlerFactory } from '../../src/typechain';
 import { deployPolicyFactory } from './deployments.helper';
 
-const modules = [deployPolicyFactoryModule];
+const createUniqueId = (chainId: number | string) => {
+  return `chain-${chainId}-${faker.string.uuid()}`;
+};
+
+const writeDeploymentId = async (
+  chainId: string | number,
+  deploymentId: string,
+) => {
+  await writeFile(
+    join(__dirname, `../../scripts/deployments-id/${chainId}.json`),
+    JSON.stringify({ lastDeploymentId: deploymentId }),
+  );
+};
+
+const loggedModules = [PolicyHandlerFactoryDeployer];
 
 export const deployInstances = async (isLogging: boolean = true) => {
   const instances: Map<string, Contract> = new Map();
 
   const [{ address: defaultSender }] = await ethers.getSigners();
 
-  const { policyFactory } = await deployPolicyFactory(defaultSender);
-  instances.set('policyFactory', policyFactory);
+  const chainId = hre.network.config.chainId ?? 'chainIdNotProvided'; // note: chain id always has to be provided under regular circumstances
+  const deploymentId = createUniqueId(chainId);
+
+  const { policyHandlerFactory } = await deployPolicyFactory(
+    defaultSender,
+    deploymentId,
+  );
+
+  const policyHandlerFactoryInstance =
+    policyHandlerFactory as any as PolicyHandlerFactory;
+
+  instances.set('PolicyHandlerFactory', policyHandlerFactory);
 
   // results
   if (isLogging) {
@@ -24,12 +51,19 @@ export const deployInstances = async (isLogging: boolean = true) => {
     }
 
     console.log(
-      `The deploy of modules"${modules.map(({ id }) => ' ' + id)}" is ready.
-      The following contracts are deployed:\n${deploymentsStringified}`,
+      [
+        `The deploy of modules "${loggedModules.map(({ id }) => id).join(', ')}" is ready.`,
+        'The following contracts are deployed:',
+        deploymentsStringified,
+        `\n`,
+        `(deployment-id: ${deploymentId})`,
+      ].join('\n'),
     );
   }
 
+  await writeDeploymentId(chainId, deploymentId);
   return {
-    policyFactory: policyFactory as any as PolicyHandlerFactory,
+    policyHandlerFactoryInstance,
+    deploymentId,
   };
 };

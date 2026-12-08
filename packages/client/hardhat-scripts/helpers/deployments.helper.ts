@@ -1,10 +1,13 @@
-import { ignition } from 'hardhat';
-import { deployPolicyFactory as deployPolicyFactoryModule } from '../../ignition';
+import hre from 'hardhat';
+import { PolicyHandlerFactoryDeployer } from '../../ignition';
 
 export const deployPolicyFactory = async (defaultSender: string) => {
-  const { policyFactory } = await ignition.deploy(deployPolicyFactoryModule, {
-    defaultSender,
-  });
+  const { policyFactory } = await hre.ignition.deploy(
+    PolicyHandlerFactoryDeployer,
+    {
+      defaultSender,
+    },
+  );
 
-  return { policyFactory };
+  return { policyHandlerFactory: policyFactory };
 };
