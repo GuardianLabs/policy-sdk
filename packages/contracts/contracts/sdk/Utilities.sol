@@ -7,18 +7,39 @@ import { Node as ConfiguredNode, ExecVariables } from "./Types.sol";
 import { NODE_VARIABLES_LIST_LENGTH_VIOLATES_DESCRIPTOR_ERR } from "./Errors.sol";
 import { IArbitraryDataArtifact } from "./erc-8006/interfaces/Interfaces.sol";
 
+// calculates how many nodes require run time variables to be provided
+function _countNodesWithVariableArgs(
+    ConfiguredNode[] memory nodesList
+) pure returns (uint256 count) {
+    for (uint256 i = 0; i < nodesList.length; ) {
+        if (nodesList[i].variableExecArgs.length > 0) {
+            unchecked {
+                count++;
+            }
+        }
+        unchecked {
+            i++;
+        }
+    }
+}
+
 function getVarsDesriptionList(
     ConfiguredNode[] memory nodesList
 ) pure returns (ExecVarsMetadata[] memory varsList) {
-    varsList = new ExecVarsMetadata[](nodesList.length - 1);
+    uint256 varListLength = _countNodesWithVariableArgs(nodesList);
+    varsList = new ExecVarsMetadata[](varListLength);
+    uint256 varListCounter = 0;
 
-    for (uint256 i = 0; i < nodesList.length - 1; i++) {
-        ConfiguredNode memory rule = nodesList[i + 1];
+    for (uint256 i = 0; i < nodesList.length; i++) {
+        ConfiguredNode memory rule = nodesList[i];
+        if (rule.variableExecArgs.length == 0) {
+            continue;
+        }
 
         (string[] memory argNames, string[] memory argTypes, ) = toArtifactInstance(rule)
             .getExecDescriptor();
 
-        ExecVarsMetadata memory vars = varsList[i];
+        ExecVarsMetadata memory vars = varsList[varListCounter];
         vars.nodeIndex = i;
         vars.nodeId = rule.id;
         vars.artifactAddress = rule.clonedArtifact;
@@ -39,6 +60,10 @@ function getVarsDesriptionList(
                 typename: argTypes[variablePosInTotalArgsList],
                 name: argNames[variablePosInTotalArgsList]
             });
+        }
+
+        unchecked {
+            varListCounter++;
         }
     }
 }
