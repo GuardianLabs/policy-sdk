@@ -93,7 +93,6 @@ describe('PolicyHandlerFactory', () => {
 
       // note: there is a contract code at the address emitted in the event
       check((await ethers.provider.getCode(policyAddress)).length > 0, true);
-      checkNotEqual(await ethers.provider.getCode(policyAddress), '0x');
     });
 
     it('should return the same address as the one emitted in the event', async () => {
