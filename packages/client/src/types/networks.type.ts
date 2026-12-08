@@ -3,8 +3,6 @@ export enum SupportedNetworkNameEnum {
   polygon = 'polygon',
   baseMainnet = 'base-mainnet',
   baseSepolia = 'base-sepolia',
-  redbellyMainnet = 'redbelly-mainnet',
-  redbellyTestnet = 'redbelly-testnet',
 }
 
 export enum SupportedNetworkIdEnum {
@@ -12,8 +10,6 @@ export enum SupportedNetworkIdEnum {
   polygon = 137,
   baseMainnet = 8453,
   baseSepolia = 84532,
-  redbellyMainnet = 151,
-  redbellyTestnet = 153,
 }
 
 // type ParseInt<T> = T extends `${infer N extends number}` ? N : never

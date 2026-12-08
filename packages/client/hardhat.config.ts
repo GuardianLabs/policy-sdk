@@ -81,22 +81,6 @@ const config: HardhatUserConfig = {
       },
       url: getBlockchainNodeRpcUri(NetworkName.polygon),
     },
-    'redbelly-mainnet': {
-      chainId: NetworkID.redbellyMainnet,
-      accounts: {
-        mnemonic: getMnemonic(),
-        count: MAX_ACCOUNT_NUMBER,
-      },
-      url: 'https://governors.mainnet.redbelly.network',
-    },
-    'redbelly-testnet': {
-      chainId: NetworkID.redbellyTestnet,
-      accounts: {
-        mnemonic: getMnemonic(),
-        count: MAX_ACCOUNT_NUMBER,
-      },
-      url: 'https://governors.testnet.redbelly.network',
-    },
   },
   paths: {
     tests: 'test',
