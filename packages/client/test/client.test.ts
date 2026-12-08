@@ -44,7 +44,8 @@ describe('Policy: client usage', () => {
       value: ethers.parseEther('1.0'),
     });
 
-    const { policyFactory } = await deployInstances(false);
+    const { policyHandlerFactoryInstance: policyFactory } =
+      await deployInstances(false);
 
     policyFactoryAddress = await policyFactory.getAddress();
 

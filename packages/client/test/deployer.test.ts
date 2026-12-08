@@ -39,7 +39,8 @@ describe('Policy Deployer', () => {
     [policyAdminSigner] = await ethers.getSigners();
     policyAdmin = await policyAdminSigner.getAddress();
 
-    const { policyFactory } = await deployInstances(false);
+    const { policyHandlerFactoryInstance: policyFactory } =
+      await deployInstances(false);
     policyFactoryAddress = await policyFactory.getAddress();
     deployer = new PolicyDeployer(policyAdminSigner);
 
