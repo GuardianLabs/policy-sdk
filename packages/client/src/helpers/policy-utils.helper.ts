@@ -37,7 +37,7 @@ import { Signer } from 'ethers';
 //   );
 // };
 
-export const connectGraph = (
+export const connectPolicyHandler = (
   instanceAddress: string,
   instanceAdminSigner: Signer,
 ) => {

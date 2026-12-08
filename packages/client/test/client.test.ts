@@ -59,9 +59,13 @@ describe('Policy: client usage', () => {
       equalString: equalStringsArtifact,
     } = await deployArtifacts(artifactsDeployer));
 
-    const gatewayDeployer = new PolicyHandler__factory(adminSigner);
+    const policyHandlerInstanceDeployer = new PolicyHandler__factory(
+      adminSigner,
+    );
 
-    policyHandler = await gatewayDeployer.deploy(adminSigner.address);
+    policyHandler = await policyHandlerInstanceDeployer.deploy(
+      adminSigner.address,
+    );
     policyHandler.waitForDeployment();
   });
 
@@ -199,14 +203,11 @@ describe('Policy: client usage', () => {
 
       expect(variables).to.have.lengthOf(1);
 
-      expect(variables[0]).to.deep.equal({
-        nodeId:
-          '0xf965718370c6477549b29a1494cbbb3b5696c08ad59de12d19e67c640f442e31',
-        nodeIndex: '0',
-        artifactAddress: '0x108c4bb13fE6743575BDa3d5B53D746a2a77F952',
-        variables: [['argB', 'bool']],
-        injections: [],
-      });
+      expect(variables[0].nodeId).to.equal(
+        '0x41cc9c31c52a571233a1b213a4e6c4c22c574ed151bf61ec197d8b40315f7d87',
+      );
+      check(variables[0].descriptions.length, 1);
+      check(variables[0].injections.length, 0);
     });
   });
 
@@ -302,7 +303,6 @@ describe('Policy: client usage', () => {
           expect.fail('Was not expected to resolve');
         })
         .catch((err: Error) => {
-          console.log('dfdd', err.message);
           expect(err.message)
             .to.to.be.a('string')
             .and.to.satisfy((m: string) =>

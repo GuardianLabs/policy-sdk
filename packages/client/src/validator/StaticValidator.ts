@@ -29,13 +29,13 @@ export class StaticValidator {
 
   static async validateAdminAccess(
     adminAddress: string,
-    gateway: PolicyHandler,
+    policyHandlerInstance: PolicyHandler,
   ): Promise<void> {
-    const isAdmin = await gateway.isAdmin(adminAddress);
+    const isAdmin = await policyHandlerInstance.isAdmin(adminAddress);
     if (isAdmin) return;
 
     throw new Error(
-      `Signer is not an admin for policy ${await gateway.getAddress()}`,
+      `Signer is not an admin for policy ${await policyHandlerInstance.getAddress()}`,
     );
   }
 }

@@ -21,7 +21,7 @@ export interface IBalanceValidator {
 export interface IAdminAccessValidator {
   validateAdminAccess(
     adminAddress: string,
-    gateway: PolicyHandler,
+    policyHandlerInstance: PolicyHandler,
   ): Promise<void>;
 }
 

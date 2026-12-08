@@ -7,7 +7,7 @@ import { Signer } from 'ethers';
 import { AbstractPolicyClient } from './base-client';
 import { TryCatch } from './decorators';
 import { BuildExisting, Flow } from './errors/error-codes.enum';
-import { connectGraph } from './helpers';
+import { connectPolicyHandler } from './helpers';
 import { IFeeProvider, IValidator } from './interfaces';
 import { createSafeSigner, StaticValidator, Validator } from './validator';
 
@@ -16,43 +16,46 @@ export class PolicyClient extends AbstractPolicyClient {
   protected static build<R>(
     this: new (
       adminSigner: Signer,
-      gateway: PolicyHandler,
+      policyHandlerInstance: PolicyHandler,
       feeProvider: IFeeProvider,
       validator?: IValidator,
     ) => R,
     adminSigner: Signer,
-    policyHandler: PolicyHandler,
+    policyHandlerInstance: PolicyHandler,
     feeProvider: IFeeProvider,
     validator?: IValidator,
   ): R {
-    return new this(adminSigner, policyHandler, feeProvider, validator);
+    return new this(adminSigner, policyHandlerInstance, feeProvider, validator);
   }
 
   @TryCatch(BuildExisting.FROM_POLICY)
   static async buildFromPolicyInstance(
-    instanceAddress: string,
+    policyHandlerAddress: string,
     adminSigner: Signer,
     feeProvider: IFeeProvider,
   ) {
-    const gateway = connectGraph(instanceAddress, adminSigner);
+    const policyHandler = connectPolicyHandler(
+      policyHandlerAddress,
+      adminSigner,
+    );
 
     await StaticValidator.validateAdminAccess(
       await adminSigner.getAddress(),
-      gateway,
+      policyHandler,
     );
 
-    return this.build(adminSigner, gateway, feeProvider);
+    return this.build(adminSigner, policyHandler, feeProvider);
   }
 
   @TryCatch(BuildExisting.FROM_POLICY_WITH_CONFIG)
   static async buildFromPolicyInstanceWithConfig(
-    instanceAddress: string,
+    policyHandlerAddress: string,
     adminSigner: Signer,
     config: InitParamsStruct,
     feeProvider: IFeeProvider,
   ) {
     const client = await this.buildFromPolicyInstance(
-      instanceAddress,
+      policyHandlerAddress,
       adminSigner,
       feeProvider,
     );
@@ -63,11 +66,11 @@ export class PolicyClient extends AbstractPolicyClient {
 
   constructor(
     adminSigner: Signer,
-    policyHandler: PolicyHandler,
+    policyHandlerInstance: PolicyHandler,
     protected feeProvider: IFeeProvider,
     protected validator: IValidator = new Validator(feeProvider),
   ) {
-    super(adminSigner, policyHandler);
+    super(adminSigner, policyHandlerInstance);
 
     this.setSigner(createSafeSigner(this.signer, this.validator));
   }

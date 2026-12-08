@@ -7,19 +7,19 @@ export const policy = {
           zero_substitutions: {
             xor: (artifactAddress: string) => `
               constant bool a = false;
-              var bool b;
+              var bool varB;
   
               artifact xor = ${artifactAddress};
-              instance bool xorOutput of xor takes (a, b);
+              instance bool xorOutput of xor takes (a, varB);
   
               evaluate xorOutput;
       `,
             and: (artifactAddress: string) => `
-              constant bool a = false;
-              var bool b;
+              constant bool constA = false;
+              var bool varB;
   
               artifact and = ${artifactAddress};
-              instance bool andOutput of and takes (a, b);
+              instance bool andOutput of and takes (constA, varB);
   
               evaluate andOutput;
       `,

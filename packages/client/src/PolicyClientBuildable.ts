@@ -17,7 +17,7 @@ export class PolicyClientBuildable extends PolicyClient {
 
   @TryCatch(BuildNew.FROM_EMPTY_POLICY)
   static async buildEmptyPolicy(
-    // todo: create safeSigner through a param decorator which also consumer other surrounding params such as fee provider
+    // todo: create safeSigner through a param decorator which also consumes other surrounding params such as fee provider
     adminSigner: Signer, // also a deploy signer
     feeProvider: IFeeProvider,
     policyDeployer: PolicyDeployer = new PolicyDeployer(adminSigner),
@@ -46,11 +46,11 @@ export class PolicyClientBuildable extends PolicyClient {
       new Validator(feeProvider),
     );
 
-    const gateway = await policyDeployer.deployAndConfigure(
+    const policyHandler = await policyDeployer.deployAndConfigure(
       await safeAdminSigner.getAddress(),
       config,
     );
 
-    return this.build(safeAdminSigner, gateway, feeProvider);
+    return this.build(safeAdminSigner, policyHandler, feeProvider);
   }
 }

@@ -11,7 +11,7 @@ import { IPolicyClient } from '../interfaces';
 export abstract class AbstractPolicyClient implements IPolicyClient {
   constructor(
     protected adminSigner: Signer,
-    protected policyHandler: PolicyHandler,
+    protected policyHandlerInstance: PolicyHandler,
   ) {}
 
   protected get signer() {
@@ -21,21 +21,23 @@ export abstract class AbstractPolicyClient implements IPolicyClient {
   // note: restricted use, only in child classes
   protected setSigner(adminSigner: Signer): void {
     this.adminSigner = adminSigner;
-    this.policyHandler = this.policyHandler.connect(this.signer);
+    this.policyHandlerInstance = this.policyHandlerInstance.connect(
+      this.signer,
+    );
   }
 
   async initialize(policyConfig: InitParamsStruct): Promise<void> {
-    const tx = await this.policyHandler.set(policyConfig);
+    const tx = await this.policyHandlerInstance.set(policyConfig);
     await tx.wait();
   }
 
   async reset(policyConfig: InitParamsStruct): Promise<void> {
-    const tx = await this.policyHandler.reset(policyConfig);
+    const tx = await this.policyHandlerInstance.reset(policyConfig);
     await tx.wait();
   }
 
   async evaluate(variables: ExecVariablesStruct[]): Promise<boolean> {
-    const tx = await this.policyHandler.evaluate(variables);
+    const tx = await this.policyHandlerInstance.evaluate(variables);
     await tx.wait();
 
     const isActionPermitted = await decodeEvaluationResultFromTx(tx);
@@ -44,13 +46,14 @@ export abstract class AbstractPolicyClient implements IPolicyClient {
 
   async evaluateDryRun(variables: ExecVariablesStruct[]): Promise<boolean> {
     const isActionPermitted =
-      await this.policyHandler.evaluate.staticCall(variables);
+      await this.policyHandlerInstance.evaluate.staticCall(variables);
 
     return isActionPermitted;
   }
 
   async getVariablesListDecoded(): Promise<ExecVarsMetadataStruct[]> {
-    const response = await this.policyHandler.getVariablesListDecoded.staticCall();
+    const response =
+      await this.policyHandlerInstance.getVariablesListDecoded.staticCall();
 
     const result = response.map((item) => ({
       nodeId: item.nodeId,
@@ -64,6 +67,6 @@ export abstract class AbstractPolicyClient implements IPolicyClient {
   }
 
   async getPolicyAddress(): Promise<string> {
-    return this.policyHandler.getAddress();
+    return this.policyHandlerInstance.getAddress();
   }
 }

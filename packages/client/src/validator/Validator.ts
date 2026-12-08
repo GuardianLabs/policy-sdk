@@ -19,8 +19,11 @@ export class Validator implements IValidator {
 
   async validateAdminAccess(
     adminAddress: string,
-    gateway: PolicyHandler,
+    policyHandlerInstance: PolicyHandler,
   ): Promise<void> {
-    return StaticValidator.validateAdminAccess(adminAddress, gateway);
+    return StaticValidator.validateAdminAccess(
+      adminAddress,
+      policyHandlerInstance,
+    );
   }
 }
