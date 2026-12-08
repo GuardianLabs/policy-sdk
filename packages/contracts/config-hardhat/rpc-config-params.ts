@@ -57,9 +57,9 @@ const getPublicRpc = (networkName: NetworkName): string => {
     case NetworkName.baseSepolia:
       return `https://sepolia.base.org`;
     case NetworkName.polygon:
-      return `https://polygon-rpc.com`;
+      return `https://polygon.drpc.org`;
     case NetworkName.amoy:
-      return `https://rpc-amoy.polygon.technology`;
+      return `https://polygon-amoy.drpc.org`;
     default:
       return '';
   }

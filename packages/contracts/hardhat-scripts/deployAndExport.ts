@@ -1,8 +1,8 @@
-import { deployIgnitionModule } from './helpers';
+import { deployInstances } from './helpers';
 import { exportAllAtAnyNetwork } from './tools';
 
 const main = async () => {
-  await deployIgnitionModule();
+  await deployInstances();
   await exportAllAtAnyNetwork();
 };
 

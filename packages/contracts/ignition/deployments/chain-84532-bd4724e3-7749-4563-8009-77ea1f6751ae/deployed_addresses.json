@@ -1,0 +1,13 @@
+{
+  "PolicyFactory#PolicyHandlerFactory": "0xF13c97e6A8E26594CD07fd5D6B04CEd5CB6682ed",
+  "ArtifactsPredefined#AND": "0x2Ed1C67478de81555fDAf7B8cB30C1D4C4E52356",
+  "ArtifactsPredefined#BasicTimeSource": "0x7AA410AaA985f772082e8ac82Ae11e16Bc39A57b",
+  "ArtifactsPredefined#DestinationNotBlacklisted": "0xa030438069CB4C1d31177f8BB6D3406da9496122",
+  "ArtifactsPredefined#DestinationWhitelisted": "0x8c4404D718C7C63cc34342DB2FA3e645e5e92b01",
+  "ArtifactsPredefined#GteUint": "0x4b27ac74Ab23129b7e9A9bA721bf7bc9A489DaC8",
+  "ArtifactsPredefined#NOT": "0xB2c4b0A07aec57297e855Fef61AAB910F2310AFf",
+  "ArtifactsPredefined#OR": "0xBCe0DA9fA25C6a17e5e5A3571C8025432B1fFDc0",
+  "ArtifactsPredefined#VelocityLimit": "0xaa1663A5b58fA61718e711A56EAE13D0873e8a33",
+  "ArtifactsPredefined#WithdrawalLimit": "0x31FE6CE86FE0320A34eaD3ebE6149F732fB90aa5",
+  "ArtifactsPredefined#XOR": "0x0E410e3daac9cb2882Cd7AB04680CF27A3D76B53"
+}

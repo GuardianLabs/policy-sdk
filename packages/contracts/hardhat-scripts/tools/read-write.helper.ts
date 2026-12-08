@@ -27,7 +27,7 @@ export const scanDeployments = async (
 
         try {
           const { default: fileContent } = await import(filePath, {
-            assert: { type: 'json' },
+            with: { type: 'json' },
           });
 
           // todo: validate whether "fileContent" of deployed_addresses.json is valid with propper content

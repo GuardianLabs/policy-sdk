@@ -3,7 +3,6 @@ import {
   extractContractName,
   isArtifactDefinition,
   scanDirectory,
-  toCamelCase,
 } from '../../tools';
 import { IgnitionModuleResultType, IgnitionModuleType } from '../../types';
 
@@ -14,28 +13,32 @@ const artifactsModule: IgnitionModuleType = buildModule(MODULE_ID, (m) => {
   const deployments: IgnitionModuleResultType = {};
 
   const scannedAtPath = scanDirectory(ARTIFACTS_PATH);
+  // pick only core-artifacts
   const contractImplementationsList =
     scannedAtPath.filter(isArtifactDefinition);
 
   for (const implementation of contractImplementationsList) {
-    const name = extractContractName(implementation);
+    // artifact contract name (eg: DestinationNotBlacklisted)
+    const artifactName = extractContractName(implementation);
 
-    if (!name) {
+    if (!artifactName) {
       throw new Error(
         `Cannot extract name from the contract implementation: ${implementation}`,
       );
     }
-    // note: do not trigger at this point deployment if contact is mocked artifact
-    if (name.includes('Mock')) {
+    // note: skipping mocked artifacts
+    if (artifactName.includes('Mock')) {
       continue;
     }
 
-    const instance = m.contract(name);
+    const instance = m.contract(artifactName); // deployment >>>
 
-    const normalizedName = toCamelCase(name);
-    deployments[normalizedName] = instance;
+    // use normalized artifact name
+    // deployments[toCamelCase(artifactName)] = instance;
+    deployments[artifactName] = instance;
   }
 
+  // return as raw deployments
   return deployments;
 });
 
