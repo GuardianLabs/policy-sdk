@@ -10,6 +10,7 @@ import {
   getMnemonic,
   isAutoMiningEnabled,
   miningInterval,
+  NetworkCode,
   NetworkName,
   REPORT_GAS,
 } from './config-hardhat';
@@ -57,7 +58,7 @@ const config: HardhatUserConfig = {
       url: getBlockchainNodeRpcUri(NetworkName.baseMainnet),
     },
     [NetworkName.baseSepolia]: {
-      chainId: 84532,
+      chainId: NetworkCode.baseSepolia,
       accounts: {
         mnemonic: getMnemonic(),
         count: MAX_ACCOUNT_NUMBER,
@@ -101,12 +102,12 @@ const config: HardhatUserConfig = {
     disambiguatePaths: true,
     runOnCompile: true,
     only: [
-      ':XOR$',
-      ':NOT$',
       ':AND$',
       ':OR$',
-      ':PolicyHandler',
-      ':PolicyHandlerFactory',
+      ':PolicyHandler$',
+      ':WithdrawalLimit$',
+      ':PolicyHandlerFactory$',
+      ':VelocityLimit$',
       ':DestinationWhitelisted$',
       ':DestinationNotBlacklisted$',
       ':DAGWithPolicyMetadata$',
