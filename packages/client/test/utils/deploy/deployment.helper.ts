@@ -3,10 +3,10 @@ import { Wallet } from 'ethers';
 import {
   AND__factory,
   ApprovalFlow__factory,
-  BusinessHoursValidation__factory,
   BasicTimeSource__factory,
-  DestinationBlacklist__factory,
-  DestinationWhitelist__factory,
+  BusinessHoursValidation__factory,
+  DestinationNotBlacklisted__factory,
+  DestinationWhitelisted__factory,
   EqualAddress__factory,
   EqualBytes__factory,
   EqualString__factory,
@@ -20,7 +20,6 @@ import {
   LtUint__factory,
   NOT__factory,
   OR__factory,
-  PayloadHasher__factory,
   PolicyHandler__factory,
   XOR__factory,
 } from '../../types';
@@ -44,10 +43,9 @@ type SupportedDeployments =
   | EqualUint__factory
   | BasicTimeSource__factory
   | BusinessHoursValidation__factory
-  | DestinationWhitelist__factory
-  | DestinationBlacklist__factory
-  | ApprovalFlow__factory
-  | PayloadHasher__factory;
+  | DestinationNotBlacklisted__factory
+  | DestinationWhitelisted__factory
+  | ApprovalFlow__factory;
 
 export const deployArtifacts = async (
   deploySigner: SignerWithAddress | Wallet,
@@ -88,16 +86,13 @@ export const deployArtifacts = async (
     new BusinessHoursValidation__factory(deploySigner),
   );
   const destinationWhitelist = await deployWithFactory(
-    new DestinationWhitelist__factory(deploySigner),
+    new DestinationWhitelisted__factory(deploySigner),
   );
   const destinationBlacklist = await deployWithFactory(
-    new DestinationBlacklist__factory(deploySigner),
+    new DestinationNotBlacklisted__factory(deploySigner),
   );
   const approvalFlow = await deployWithFactory(
     new ApprovalFlow__factory(deploySigner),
-  );
-  const payloadHasher = await deployWithFactory(
-    new PayloadHasher__factory(deploySigner),
   );
 
   return {
@@ -121,7 +116,6 @@ export const deployArtifacts = async (
     destinationBlacklist,
     businessHours,
     approvalFlow,
-    payloadHasher,
   };
 };
 
@@ -137,18 +131,19 @@ const deployWithFactory = async <
   return instance as R;
 };
 
-export const deployPolicyHandlerAndArtifacts = async (
+export const deployPolicyHandlerFactoryAndArtifacts = async (
   deploySigner: SignerWithAddress,
 ) => {
   const artifacts = await deployArtifacts(deploySigner);
 
   const PolicyHandlerFactory = new PolicyHandler__factory(deploySigner);
   const adminUser = deploySigner.address;
-  const PolicyHandlerInstance = await PolicyHandlerFactory.deploy(adminUser);
-  await PolicyHandlerInstance.waitForDeployment();
+  const PolicyHandlerFactoryInstance =
+    await PolicyHandlerFactory.deploy(adminUser);
+  await PolicyHandlerFactoryInstance.waitForDeployment();
 
   return {
-    PolicyHandlerInstance,
+    PolicyHandlerFactoryInstance,
     ...artifacts,
   };
 };

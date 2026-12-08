@@ -27,11 +27,12 @@ export interface IAdminAccessValidator {
 
 export type IValidator = IAdminAccessValidator & IBalanceValidator;
 
+// matches IPolicyHandler of solidity 'packages/contracts/contracts/sdk/Interfaces.sol' but uses different method names
 export interface IPolicyClient {
   initialize: (policyConfig: InitParamsStruct) => Promise<void>;
   reset: (policyConfig: InitParamsStruct) => Promise<void>;
   evaluate: (variables: ExecVariablesStruct[]) => Promise<boolean>;
   evaluateDryRun: (variables: ExecVariablesStruct[]) => Promise<boolean>;
   getPolicyAddress: () => Promise<string>;
-  getVariablesList: () => Promise<ExecVarsMetadataStruct[]>;
+  getVariablesListDecoded: () => Promise<ExecVarsMetadataStruct[]>;
 }
