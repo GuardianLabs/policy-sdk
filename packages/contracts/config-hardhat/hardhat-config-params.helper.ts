@@ -1,11 +1,11 @@
 import { HardhatNetworkForkingUserConfig } from 'hardhat/types';
 import {
   DEVELOPMENT_CHAIN_ID,
+  ETHERSCAN_API_KEY,
   HARDHAT_MINING_AUTO,
   HARDHAT_MINING_INTERVAL,
   MNEMONIC,
   NetworkName,
-  POLYGONSCAN_API_KEY,
 } from '.';
 import {
   DEFAULT_LOCAL_NETWORK_ID,
@@ -43,5 +43,5 @@ export const getMnemonic = () => {
 };
 
 export const getEtherscanApiKey = () => {
-  return Config.getSafe(POLYGONSCAN_API_KEY, '');
+  return Config.getSafe(ETHERSCAN_API_KEY, '');
 };

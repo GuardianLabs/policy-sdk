@@ -52,6 +52,8 @@
     "test:contracts": "pnpm exec hardhat test --bail",
     "tests:coverage:sol": "pnpm exec hardhat coverage --testfiles 'test/**/*.ts'",
     "tests:coverage:ts": "nyc pnpm test",
+    "verify:baseSepolia": "pnpm verify:noNetwork base-sepolia",
+    "verify:noNetwork": "pnpm exec hardhat run hardhat-scripts/verifyContracts.ts --network",
     "version": "pnpm version"
   },
   "keywords": [],
