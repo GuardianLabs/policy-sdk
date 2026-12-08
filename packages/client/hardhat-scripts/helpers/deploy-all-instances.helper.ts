@@ -1,7 +1,7 @@
 import { Contract } from 'ethers';
 import { ethers } from 'hardhat';
 import { deployPolicyFactory as deployPolicyFactoryModule } from '../../ignition';
-import { PolicyFactory } from '../../src/typechain';
+import { PolicyHandlerFactory } from '../../src/typechain';
 import { deployPolicyFactory } from './deployments.helper';
 
 const modules = [deployPolicyFactoryModule];
@@ -30,6 +30,6 @@ export const deployInstances = async (isLogging: boolean = true) => {
   }
 
   return {
-    policyFactory: policyFactory as any as PolicyFactory,
+    policyFactory: policyFactory as any as PolicyHandlerFactory,
   };
 };

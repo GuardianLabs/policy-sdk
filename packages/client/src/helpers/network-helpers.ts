@@ -10,7 +10,10 @@ import {
   NO_VIABLE_PROVIDER_ERR,
   TRANSACTION_RECEIPT_IS_NULL_ERR,
 } from '../errors';
-import { PolicyFactory, PolicyFactory__factory } from '../typechain';
+import {
+  PolicyHandlerFactory,
+  PolicyHandlerFactory__factory,
+} from '../typechain';
 
 const POLICY_DEPLOYED_EVENT_SIGNATURE = 'PolicyDeployed(address)';
 
@@ -84,8 +87,8 @@ export const decodePolicyAddressFromTx = async (
 
 export const deployPolicyFactoryInstance = async (
   signer: Signer,
-): Promise<PolicyFactory> => {
-  const DeployerFactory = new PolicyFactory__factory(signer);
+): Promise<PolicyHandlerFactory> => {
+  const DeployerFactory = new PolicyHandlerFactory__factory(signer);
   const policyFactory = await DeployerFactory.deploy();
   await policyFactory.waitForDeployment();
 

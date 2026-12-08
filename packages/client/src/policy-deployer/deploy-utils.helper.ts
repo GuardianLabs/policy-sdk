@@ -1,11 +1,14 @@
 import { Signer } from 'ethers';
-import { PolicyFactory, PolicyFactory__factory } from '../typechain';
+import {
+  PolicyHandlerFactory,
+  PolicyHandlerFactory__factory,
+} from '../typechain';
 import { KnownPolicyFactoriesType } from '../types';
 
 export const getFactoryInstance = async (
   signer: Signer,
   knownFactories: KnownPolicyFactoriesType,
-): Promise<PolicyFactory> => {
+): Promise<PolicyHandlerFactory> => {
   const networkInfog = await signer.provider?.getNetwork();
   if (!networkInfog) throw new Error(`Signer has no viable provider`);
 
@@ -13,7 +16,7 @@ export const getFactoryInstance = async (
 
   const factoryAddress = retrieveFactoryAddress(chainId, knownFactories);
 
-  return PolicyFactory__factory.connect(factoryAddress, signer);
+  return PolicyHandlerFactory__factory.connect(factoryAddress, signer);
 };
 
 const retrieveFactoryAddress = (

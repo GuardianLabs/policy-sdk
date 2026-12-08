@@ -116,7 +116,7 @@ const config: HardhatUserConfig = {
     alphaSort: true,
     disambiguatePaths: true,
     runOnCompile: true,
-    only: [':PolicyFactory$'],
+    only: [':PolicyHandlerFactory$'],
     strict: false,
   },
 };
