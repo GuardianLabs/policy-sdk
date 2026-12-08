@@ -1,0 +1,60 @@
+// 1. Variables section – specifies the types of values that must be supplied at runtime
+//    for policy evaluation.(see how "takes" keyword is used below and where "boolVar" is consumed)
+var string senderVar;
+var number amountVar;
+
+// 2. Constants section – specifies the types of values and their predefined values
+//    that are used 
+// a.at runtime for policy evaluation.(see how "takes" keyword is used below)
+// b.at solidity compile time to init specific artifact of policy (see how "with" keyword is used below)
+constant number expectedAmountConst = 100000000;
+constant number expecteDurationConst = 168; // 7 days
+constant number expectedWithdrawlAmountConst = 400000000;
+constant bool bool1 = true;
+constant number num1 = 1;
+constant address addr1 = 0xD9e88d1d18d8Cf3a17e97af9F017Ef8760dee583; // valid Solidity (EVM) address without quotes
+constant string str1 = "lang"; // valid Solidity string
+constant bytes whitliestAddressesEncodedConst = '0xdeadbeef'; // valid Solidity bytes
+constant bytes blacklistAddressesEncodedConst = '0xdeadbeefdeadbeef'; // valid Solidity bytes
+
+// 3. Artifacts section – specifies the addresses of artifacts deployed on the
+//    Base Sepolia EVM network, from which new instances with independent state
+//    can be created.
+artifact BLACKLIST = 0xAe38b2153413f1f8438340963F298E39e3b25E04; // Address of artifact A (return bool)
+artifact WHITELIST = 0x5fAD9e2eE7aEbFFAc0a909264F85b1eEB216e3dd; // Address of artifact B (return bool)
+artifact VELOCITY = 0x6521af47db16E8CE3c7521A26159090517A804a8; // Address of artifact C (also return bool)
+artifact WITHDRAWAL_LIMIT = 0x6521af47db16E8CE3c7521A26159090517A804a8; // Address of artifact D (also return bool)
+artifact OR = 0xE4Fd8213711F18Fad8A97A1DB45436Abd8a2902c; // Address of artifact E (also return bool)
+artifact AND = 0xB82B5c0F15a54637e7908Dee8f638135F793DF4f; // Address of artifact F (also return bool)
+
+// 4. Artifact composition section:
+//
+//    a. Runtime variable parameters – specifies which runtime variables are passed
+//       to an artifact instance (see the declarations in the Variables section
+//       and their use after the "takes" keyword).
+//
+//    b. Runtime constant parameters – specifies which constants are passed to an
+//       artifact instance (see the declarations in the Constants section and
+//       their use after the "takes" keyword).
+//
+//    c. Runtime substitution parameters – specifies which outputs of other artifact
+//       instances are passed as input parameters to an artifact instance.
+//       Check whether an artifact instance name appears after the "takes" keyword.
+//
+//    d. (Compile time)Initialization parameters – specify the values used to initialize an
+//       artifact instance (see the values provided after the "with" keyword).
+//       Only values of permitted types can be supplied. Type compatibility and arguments check are
+//       validated during compilation and when the smart contract is initialized
+//       with the corresponding values. If initialization is required but no
+//       arguments are needed, use an empty "with()" clause.
+instance bool instanceBlacklist of BLACKLIST takes (senderVar) with (blacklistAddressesEncodedConst);
+instance bool instanceWhitelist of WHITELIST takes (senderVar) with (whitliestAddressesEncodedConst);
+instance bool instanceVelocity of VELOCITY takes (amountVar) with (expectedAmountConst, expecteDurationConst);
+instance bool instanceWithdrawalLimit of WITHDRAWAL_LIMIT takes (amountVar) with (expectedWithdrawlAmountConst);
+instance bool instanceAnd of AND takes (instanceWithdrawalLimit, instanceWhitelist);
+instance bool instanceOR of OR takes (instanceBlacklist, instanceVelocity);
+instance bool instanceAndRoot of AND takes (instanceAnd, instanceOR);
+
+// 5. Root artifact declaration – specifies the main artifact instance to be evaluated
+//    and the entry point for policy evaluation.
+evaluate instanceAndRoot;
