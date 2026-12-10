@@ -24,11 +24,11 @@ import {
 } from './types';
 import { deployPolicyHandlerAndArtifacts } from './utils';
 
-describe('Policy: Base-usage flow', () => {
-  const xor = (argA: boolean, argB: boolean) => {
-    return (argA || argB) && !(argA && argB);
-  };
+const xor = (argA: boolean, argB: boolean) => {
+  return (argA || argB) && !(argA && argB);
+};
 
+describe('Policy: Base-usage flow', () => {
   describe('Simple policy rule', () => {
     let adminSigner: SignerWithAddress;
     let policyHandler: PolicyHandler;
@@ -72,53 +72,63 @@ describe('Policy: Base-usage flow', () => {
     });
 
     describe('new policy conditions', () => {
-      it('should init "(variable1 ^ true) && variable2" condition', async () => {
-        const parser = ParserWithValidation.fromOnchainSource(
-          intermediateRepresentation,
-          adminSigner,
-        );
+      describe('failure', () => {
+        it('should not evaluate when policy is not initialized', async () => {
+          const tx = policyHandler.evaluate([]);
 
-        const initParams = await parser.process(); // policy onchain presentation as graph
-
-        const tx = policyHandler.set({
-          rootNode: rootNodeId,
-          nodes: initParams,
+          await checkRevert(tx, 'T-005');
         });
-
-        await checkEvent(
-          tx,
-          policyHandler,
-          'Set',
-          rootNodeId,
-          initParams.length,
-        );
       });
 
-      it('should evaluate "(variable1 ^ true) && variable2" condition', async () => {
-        const xorEvaluation = xor(true, false) && true; // gives: 1 ^ 0 && 1 = 1 && 1 = 1
+      describe('success', () => {
+        it('should init "(variable1 ^ true) && variable2" condition', async () => {
+          const parser = ParserWithValidation.fromOnchainSource(
+            intermediateRepresentation,
+            adminSigner,
+          );
 
-        // variables
-        const evaluateParams = [
-          {
-            nodeId: andNodeId,
-            values: MockedExecParams.withNormalizedArgs(true).params,
-          },
-          {
-            nodeId: xorNodeId,
-            values: MockedExecParams.withNormalizedArgs(false).params,
-          },
-        ];
+          const initParams = await parser.process(); // policy onchain presentation as graph
 
-        // todo: TestSuite(adminSigner, gatewayInstance, intermedatePresentation).pushArgs(...args).evaluate(assertionHelpers)
-        const tx = policyHandler.evaluate(evaluateParams);
+          const tx = policyHandler.set({
+            rootNode: rootNodeId,
+            nodes: initParams,
+          });
 
-        await checkEvent(
-          tx,
-          policyHandler,
-          'Evaluated',
-          xorEvaluation,
-          rootNodeId,
-        );
+          await checkEvent(
+            tx,
+            policyHandler,
+            'Set',
+            rootNodeId,
+            initParams.length,
+          );
+        });
+
+        it('should evaluate "(variable1 ^ true) && variable2" condition', async () => {
+          const xorEvaluation = xor(true, false) && true; // gives: 1 ^ 0 && 1 = 1 && 1 = 1
+
+          // variables
+          const evaluateParams = [
+            {
+              nodeId: andNodeId,
+              values: MockedExecParams.withNormalizedArgs(true).params,
+            },
+            {
+              nodeId: xorNodeId,
+              values: MockedExecParams.withNormalizedArgs(false).params,
+            },
+          ];
+
+          // todo: TestSuite(adminSigner, gatewayInstance, intermedatePresentation).pushArgs(...args).evaluate(assertionHelpers)
+          const tx = policyHandler.evaluate(evaluateParams);
+
+          await checkEvent(
+            tx,
+            policyHandler,
+            'Evaluated',
+            xorEvaluation,
+            rootNodeId,
+          );
+        });
       });
     });
   });

@@ -48,6 +48,7 @@ contract PolicyHandler is IPolicyHandler, OwnerBaseInitializable {
     function evaluate(ExecVariables[] memory variables) public onlyOwner returns (bool result) {
         // todo: validate 'variableValues' contains only known node-ids
         // todo: validate 'variableValues' does not contain duplicates
+        require(isPolicyInitialized, POLICY_NOT_INITIALIZED_ERR);
 
         bytes memory encodedResult = dag.evaluateRecursively(dag.rootNodeId(), variables);
 
