@@ -12,7 +12,7 @@ export const toSnapshotPath = (file: Stub, snapshotsPath: string) =>
 
 export const importJson = async (path: string) => {
   const { default: imported } = await import(path, {
-    assert: {
+    with: {
       type: 'json',
     },
   });
