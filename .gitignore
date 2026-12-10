@@ -20,6 +20,7 @@ build-info
 
 slither_output.file
 output.txt
+packages/**/deployments-id/31337.json
 
 packages/**/constants/contract-error-messages.ts
 packages/**/typechain/
