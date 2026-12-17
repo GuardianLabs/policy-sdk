@@ -1,25 +1,27 @@
 import { IGNORED_NETWORKS } from '../constants';
 import { Deployment } from '../types';
 
-const dirNameMatcher = /chain-(\w+)$/; // chain-<any word>
-// const dirNameMatcher = /^chain-(\d+)$/; // chain-<any unsigned integer>
+const chainIdMatcher = /^chain-([^-]+)(?:-.*)?$/;
 
 const template = (name: string, chainId: string, address: string) => {
-  return `artifact ${name}_${chainId} = ${address};`;
+  const result = `artifact ${name}_${chainId} = ${address};`;
+  return result;
 };
 
 export const buildExportsLibrary = (deploymentsList: Deployment[]): string => {
   const deploymentsAtCorrectPath = deploymentsList.filter(({ subdirName }) => {
-    const chainId = subdirName.match(dirNameMatcher)![1];
+    const chainId = subdirName.match(chainIdMatcher);
 
-    const isNetworkAllowed = !!chainId && !IGNORED_NETWORKS.includes(chainId);
+    const isNetworkAllowed =
+      !!chainId && !IGNORED_NETWORKS.includes(chainId![1]);
+
     return isNetworkAllowed;
   });
 
   const dslDeclarations = deploymentsAtCorrectPath
     .flatMap(({ deploymentData, subdirName }) => {
       // extracting chain id from deployments-path
-      const chainId = subdirName.match(dirNameMatcher)![1];
+      const chainId = subdirName.match(chainIdMatcher)![1];
 
       const artifactsDeclarations: string[] = [];
 

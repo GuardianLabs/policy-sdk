@@ -12,7 +12,8 @@ export const toCamelCase = (input: string): string => {
 
 export const extractContractName = (input: string): string | null => {
   const artifactContractNameMatcher =
-    /contract\s+(\w+)\s+is\b.*?ArtifactBase\b/;
+    /contract\s+(\w+)\s+is\b[\s\S]*?\b\w*ArtifactBase\b/;
+
   const match = input.match(artifactContractNameMatcher);
   return match ? match[1] : null;
 };
