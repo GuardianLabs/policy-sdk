@@ -106,6 +106,7 @@ const config: HardhatUserConfig = {
       ':OR$',
       ':PolicyHandler$',
       ':WithdrawalLimit$',
+      ':BusinessHoursValidationSimple$',
       ':PolicyHandlerFactory$',
       ':VelocityLimit$',
       ':DestinationWhitelisted$',

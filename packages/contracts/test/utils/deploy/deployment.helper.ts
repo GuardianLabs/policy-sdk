@@ -110,6 +110,9 @@ export const deployArtifacts = async (
   const destinationBlacklist = await deployWithFactory(
     new DestinationNotBlacklisted__factory(deploySigner),
   );
+  const businessHoursSimple = await deployWithFactory(
+    new BusinessHoursValidationSimple__factory(deploySigner),
+  );
   const withdrawalLimit = await deployWithFactory(
     new WithdrawalLimit__factory(deploySigner),
   );
@@ -146,6 +149,7 @@ export const deployArtifacts = async (
     velocityLimit,
     businessHours,
     approvalFlow,
+    businessHoursSimple,
     payloadHasher,
   };
 };
@@ -217,6 +221,17 @@ export const deployVelocityArtifacts = async (
   );
   return {
     velocityLimit,
+  };
+};
+
+export const deployBusinessHoursSimpleArtifact = async (
+  deploySigner: SignerWithAddress,
+) => {
+  const businessHoursSimple = await deployWithFactory(
+    new BusinessHoursValidationSimple__factory(deploySigner),
+  );
+  return {
+    businessHoursSimple,
   };
 };
 

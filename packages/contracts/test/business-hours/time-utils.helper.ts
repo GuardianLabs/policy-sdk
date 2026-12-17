@@ -2,8 +2,8 @@ import { DAY_IN_SECONDS, SECONDS_IN_MINUTE } from './constants';
 import { TimezoneOffset } from './types';
 
 export const toSeconds = (hours: number) => {
-  if (hours <= 24) return hours * 60 * 60;
-  return hours;
+  if (hours <= 24) return hours * 60 * 60; // if less than 24, multiply by 60 * 60 to get seconds
+  return hours; // if greater than 24, value is in seconds
 };
 
 export const getWeekday = (timestamp: number = nowSeconds()): number => {

@@ -1,8 +1,8 @@
 //SPDX-License-Identifier: MIT
 pragma solidity ^0.8.36;
 
-import { StatefulArtifactBase } from "../../sdk/erc-8006/StatefulArtifactBase.sol";
-import { BOOL, BYTES } from "../../sdk/erc-8006/constants/Export.sol";
+import { StatefulArtifactBase } from "../../../erc-8006/StatefulArtifactBase.sol";
+import { BOOL, BYTES } from "../../../erc-8006/constants/Export.sol";
 import { BusinessHoursValidationSimpleInternal } from "./BusinessHoursValidationSimpleInternal.sol";
 
 contract BusinessHoursValidationSimple is
@@ -39,7 +39,7 @@ contract BusinessHoursValidationSimple is
 
     function description() external pure override returns (string memory desc) {
         desc = _makeDescription(
-            "used to validate if current blockchain time falls within configured business hours. Returns bool representing whether current time is within business hours."
+            "used to validate if current blockchain time falls within configured business hours range. Returns bool representing whether current time is within business hours."
         );
     }
 
@@ -59,7 +59,8 @@ contract BusinessHoursValidationSimple is
         // note: trigger base validations
         super._exec(data);
 
-        bool isWorkingHours = checkBusinessHours();
+        /* solhint-disable-next-line not-rely-on-time */
+        bool isWorkingHours = checkBusinessHours(block.timestamp);
         encodedResult = abi.encode(isWorkingHours);
     }
 }
