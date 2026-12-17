@@ -74,6 +74,18 @@ const main = async () => {
   await verifyContract(destinationWhitelistedArtifact);
 
   // NOTE: PUT THAT VALUE MANUALLY
+  const BusinessHoursValidationSimpleArtifactAddress =
+    '0xd97e029069B086C8FD21205a77dbBf7B5BB35473';
+
+  // PUT YOUR PARAMS AT THIS POINT
+  const BusinessHoursValidationSimpleArtifact: ContractVerifyData = {
+    address: BusinessHoursValidationSimpleArtifactAddress,
+    constructorArguments: [],
+  };
+
+  await verifyContract(BusinessHoursValidationSimpleArtifact);
+
+  // NOTE: PUT THAT VALUE MANUALLY
   const destinationNotBlacklistedArtifactAddress =
     '0xa030438069CB4C1d31177f8BB6D3406da9496122';
 

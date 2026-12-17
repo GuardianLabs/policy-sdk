@@ -7,8 +7,8 @@ import {
   ArtifactsModuleDeployer,
   PolicyHandlerFactoryDeployer,
 } from '../../ignition';
-import { PolicyHandlerFactory } from '../../src/typechain';
 import { deployCoreArtifacts, deployPolicyFactory } from './deployments.helper';
+import { PolicyHandlerFactory } from '../../src';
 
 const createUniqueId = (chainId: number | string) => {
   return `chain-${chainId}-${faker.string.uuid()}`;
